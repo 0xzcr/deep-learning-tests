@@ -56,10 +56,11 @@ if __name__ == "__main__" :
     #     save(clf.state_dict(), f)
 
     #----execute for prediction-----#
-    with open('model_state.pt', 'rb') as f: 
+    model_path = "/Users/umangsharma/Documents/github clones/p2c-deep-learning/P1 - neural network using pytorch/torchtest/model_state.pt"
+    with open(model_path, 'rb') as f: 
         clf.load_state_dict(load(f))  
 
-    img = img = Image.open("/Users/umangsharma/Documents/github clones/p2c-deep-learning/creating a neural network using pytorch/torchtest/img_2.jpg")
+    img = img = Image.open("/Users/umangsharma/Documents/github clones/p2c-deep-learning/P1 - neural network using pytorch/torchtest/img_1.jpg")
     img_tensor = ToTensor()(img).unsqueeze(0).to('mps')
 
     print(torch.argmax(clf(img_tensor)))
